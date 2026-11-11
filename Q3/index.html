@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robot Actions · AR Assignment 5</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.45 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #182a34; color: #f0f7f8; }
+    canvas { display: block; width: 100%; height: 100dvh; touch-action: none; }
+    main { position: absolute; top: 1rem; left: 1rem; max-width: min(24rem, calc(100% - 2rem));
+      background: #10222e; padding: 1.1rem; border: 1px solid #46616d; border-radius: .8rem; }
+    h1 { margin: 0 0 .45rem; font-size: 1.5rem; }
+    p { margin: .45rem 0; color: #c9dde3; }
+    .actions { display: flex; gap: .45rem; flex-wrap: wrap; margin: .85rem 0; }
+    button { font: inherit; color: inherit; background: #263e4b; border: 1px solid #587684;
+      border-radius: .45rem; padding: .45rem .75rem; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: default; }
+    button:focus-visible { outline: 2px solid #97e4df; outline-offset: 2px; }
+    #enter-ar { background: #8adfda; color: #0f282c; border-color: #8adfda; font-weight: 650; }
+    #ar-status { font-size: .85rem; }
+  </style>
+  <script defer src="./vendor/babylon.js"></script>
+  <script defer src="./vendor/babylonjs.loaders.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <canvas id="scene" aria-label="Animated robot preview"></canvas>
+  <main>
+    <h1>Robot Actions</h1>
+    <p>In AR, release the right trigger to place the robot and play Smile. Each press and release advances to the next action.</p>
+    <div class="actions" aria-label="Desktop preview">
+      <button data-action="Smile" disabled>Smile</button>
+      <button data-action="Surprise" disabled>Surprise</button>
+      <button data-action="Walk" disabled>Walk</button>
+    </div>
+    <button id="enter-ar" disabled>Enter AR</button>
+    <p id="status" role="status">Loading robot…</p>
+    <p id="ar-status"></p>
+  </main>
+</body>
+</html>
